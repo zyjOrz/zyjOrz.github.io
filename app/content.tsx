@@ -146,6 +146,7 @@ export const publications: Publication[] = [
     links: [
       { label: 'Paper', href: 'https://arxiv.org/abs/2611.34884' },
       { label: 'Project page', href: 'https://finedex.github.io/' },
+      { label: 'Dataset', href: 'https://huggingface.co/datasets/yujiazeng/finedex-annotations' },
     ],
     summary:
       'FineDex generates human-object interaction (HOI) motions following fine-grained instructions on hand selection, finger usage, and contacts, guiding an agent to discover physically feasible contact programs through test-time practice in a physics-based digital twin for real-world dexterous humanoid manipulation.',
