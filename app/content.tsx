@@ -393,7 +393,7 @@ export const honors: { title: string; detail?: string }[] = [
 export const miscellaneous: { label: string; items: ReactNode[] }[] = [
   {
     label: 'Academic Service',
-    items: [<>Reviewer for ICLR and CVPR.</>],
+    items: [<>Reviewer for ICLR and RA-L.</>],
   },
   {
     label: 'Student Leadership',
