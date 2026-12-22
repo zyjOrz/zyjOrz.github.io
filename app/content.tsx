@@ -365,7 +365,7 @@ export const honors: { title: string; detail?: string }[] = [
     detail: '¥10,000 · top 1% · China’s most prestigious scholarship',
   },
   {
-    title: 'Guo Moruo Scholarship Finalist',
+    title: 'Guo Moruo Scholarship Nomination',
     detail: 'most prestigious scholarship at USTC',
   },
   {
