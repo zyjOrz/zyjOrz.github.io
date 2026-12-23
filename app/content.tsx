@@ -111,6 +111,7 @@ export const news: NewsItem[] = [
 export type Publication = {
   title: string;
   // Mark equal contribution with a trailing "*". The site owner is highlighted automatically.
+  // A long list can end with 'et al.' after the site owner.
   authors: string[];
   // Optional: a paper under review without a named venue shows only its status.
   venue?: string;
@@ -213,27 +214,7 @@ export const publications: Publication[] = [
       'Qinlei Xie',
       'Ryan Ruihan Gao',
       'Yujia Zeng',
-      'Qiwei Li',
-      'Kangchen Lv',
-      'Jiaxi Song',
-      'Jun Guo',
-      'Long Qian',
-      'Wen Ye',
-      'Mengzhen Liu',
-      'Zhengshen Zhang',
-      'Xiaoshen Han',
-      'Jiahang Cao',
-      'Hengkai Tan',
-      'Qize Yu',
-      'Hang Lai',
-      'Heyun Wang',
-      'Jihong Zhu',
-      'Xuanhan Wang',
-      'Xinghang Li',
-      'Tao Kong',
-      'Jingkuan Song',
-      'David Hsu',
-      'Huaping Liu',
+      'et al.',
     ],
     status: 'Under review',
     image: '/images/pubs/wrp.webp',
