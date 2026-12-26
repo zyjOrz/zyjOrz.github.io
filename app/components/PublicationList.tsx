@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { publications, SELF, type Publication } from '../content';
+import { SELF, type Publication } from '../content';
 import { pad2, stagger } from './format';
 
 function Authors({ names }: { names: string[] }) {
@@ -63,10 +63,11 @@ function Figure({ paper, index, href }: { paper: Publication; index: number; hre
   );
 }
 
-export default function PublicationList() {
+// One numbered list of papers (Selected or All); figures count from Nº 01 in each.
+export default function PublicationList({ papers }: { papers: Publication[] }) {
   return (
     <ol className="pubs">
-      {publications.map((paper, index) => {
+      {papers.map((paper, index) => {
         const primary = paper.links.find((link) => link.label === 'Project page') ?? paper.links[0];
 
         return (

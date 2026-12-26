@@ -9,12 +9,15 @@ type SectionProps = {
   bar?: string; // panel bar label; defaults to the tag
   count?: string; // right end of the panel bar, e.g. "Nº 09"
   note?: ReactNode;
-  children: ReactNode;
+  // Replaces the standard panel below the heading (bar, body and note), for a
+  // section whose panel needs its own controls, such as Publications.
+  panel?: ReactNode;
+  children?: ReactNode;
 };
 
 // An archive page: tag and outlined numeral behind a heavy heading, above a
 // paper panel with a navy bar.
-export default function Section({ id, index, title, tag, script, bar, count, note, children }: SectionProps) {
+export default function Section({ id, index, title, tag, script, bar, count, note, panel, children }: SectionProps) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="section">
       <header className="section-head" data-reveal="">
@@ -36,15 +39,17 @@ export default function Section({ id, index, title, tag, script, bar, count, not
         ) : null}
       </header>
 
-      <div className="panel" data-reveal="">
-        <div className="panel-bar" aria-hidden="true">
-          <span className="panel-index">{index}</span>
-          <span className="panel-label">{bar ?? tag}</span>
-          {count ? <span className="panel-count">{count}</span> : null}
+      {panel ?? (
+        <div className="panel" data-reveal="">
+          <div className="panel-bar" aria-hidden="true">
+            <span className="panel-index">{index}</span>
+            <span className="panel-label">{bar ?? tag}</span>
+            {count ? <span className="panel-count">{count}</span> : null}
+          </div>
+          <div className="panel-body">{children}</div>
+          {note ? <p className="panel-note">{note}</p> : null}
         </div>
-        <div className="panel-body">{children}</div>
-        {note ? <p className="panel-note">{note}</p> : null}
-      </div>
+      )}
     </section>
   );
 }

@@ -277,14 +277,26 @@ export const publications: Publication[] = [
   },
 ];
 
-// Research on the /classic page: "Selected" is shown by default and "All" on
-// request, each in its own top-to-bottom order (the homepage keeps the order
-// above). Each entry is the start of a paper's title. A paper missing from
-// `all` is added at its end, so a new paper never silently disappears there.
-export const classicPapers = {
+// The papers shown on the homepage and on /classic: "Selected" by default and
+// "All" on request, each in its own top-to-bottom order. Each entry is the
+// start of a paper's title. A paper missing from `all` is added at its end, so
+// a new paper never silently disappears there.
+export const paperLists = {
   selected: ['FineDex', 'RoboSTAR'],
   all: ['World Representation Policy', 'FineDex', 'RoboSTAR', 'Ring Forcing', 'GenRec4D', 'StableWorld', 'ReconNet'],
 };
+
+// A name that matches no paper fails the build rather than quietly dropping it.
+const pickPapers = (names: string[]) =>
+  names.map((name) => {
+    const paper = publications.find((entry) => entry.title.startsWith(name));
+    if (!paper) throw new Error(`paperLists: no publication whose title starts with "${name}"`);
+    return paper;
+  });
+
+export const selectedPapers = pickPapers(paperLists.selected);
+const listedPapers = pickPapers(paperLists.all);
+export const allPapers = [...listedPapers, ...publications.filter((paper) => !listedPapers.includes(paper))];
 
 /* --------------------------------------------------------------- experience */
 

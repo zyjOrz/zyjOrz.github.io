@@ -9,11 +9,11 @@ import CopyEmail from './components/CopyEmail';
 import EntryList from './components/EntryList';
 import { amount, dotted, pad2, stagger } from './components/format';
 import Miscellaneous from './components/Miscellaneous';
-import PublicationList from './components/PublicationList';
+import Publications from './components/Publications';
 import Section from './components/Section';
 import SiteFooter from './components/SiteFooter';
 import SiteNav from './components/SiteNav';
-import { bio, education, experience, honors, miscellaneous, news, profile, publications } from './content';
+import { bio, education, experience, honors, miscellaneous, news, profile } from './content';
 
 // Build time, shown until the visitor's own clock takes over.
 const built = new Date();
@@ -157,18 +157,7 @@ export default function Home() {
             </ol>
           </Section>
 
-          <Section
-            id="publications"
-            index="03"
-            title="Publications"
-            tag="Publications"
-            script="Selected papers"
-            bar="Publications · selected"
-            count={`Nº ${pad2(publications.length)}`}
-            note="* Equal contribution"
-          >
-            <PublicationList />
-          </Section>
+          <Publications />
 
           <Section
             id="experiences"

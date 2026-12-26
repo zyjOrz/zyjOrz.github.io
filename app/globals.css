@@ -1022,6 +1022,39 @@ sup {
   letter-spacing: 0.06em;
 }
 
+/* Publications: a Selected / All switch in the navy bar; the list shown reads
+   in white over a rose rule, the other dimmed. */
+.pub-switch {
+  align-items: stretch;
+  gap: 1.3rem;
+}
+
+.pub-switch-option {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-top: 2px solid transparent;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: rgba(255, 255, 255, 0.5);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.pub-switch-option:hover {
+  color: #fff;
+}
+
+.pub-switch-option[aria-pressed='true'] {
+  border-bottom-color: var(--rose);
+  color: #fff;
+  cursor: default;
+}
+
 /* ---------------------------------------------------------------- section */
 
 .section {

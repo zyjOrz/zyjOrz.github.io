@@ -5,15 +5,15 @@ import { versioned } from '../asset';
 import CopyEmail from '../components/CopyEmail';
 import { amount } from '../components/format';
 import {
+  allPapers,
   bio,
-  classicPapers,
   education,
   experience,
   honors,
   miscellaneous,
   news,
   profile,
-  publications,
+  selectedPapers,
   SELF,
   type Publication,
 } from '../content';
@@ -54,20 +54,6 @@ function Authors({ names }: { names: string[] }) {
     </>
   );
 }
-
-// Looks papers up by the start of their title; a name that matches nothing
-// fails the build rather than quietly dropping a paper.
-function pick(names: string[]) {
-  return names.map((name) => {
-    const paper = publications.find((entry) => entry.title.startsWith(name));
-    if (!paper) throw new Error(`classicPapers: no publication whose title starts with "${name}"`);
-    return paper;
-  });
-}
-
-const selectedPapers = pick(classicPapers.selected);
-const listed = pick(classicPapers.all);
-const allPapers = [...listed, ...publications.filter((paper) => !listed.includes(paper))];
 
 function PaperRow({ paper }: { paper: Publication }) {
   const primary = paper.links.find((link) => link.label === 'Project page') ?? paper.links[0];
