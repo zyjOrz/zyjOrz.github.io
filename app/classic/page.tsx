@@ -99,6 +99,8 @@ function PaperRow({ paper }: { paper: Publication }) {
         <p>
           <Authors names={paper.authors} />
         </p>
+        {/* Venue (with location and award) on one line; a status such as
+            "Under review" on its own line below, or alone when there is no venue. */}
         <p>
           {paper.venue ? (
             <>
@@ -109,11 +111,10 @@ function PaperRow({ paper }: { paper: Publication }) {
                   , <strong className="classic-award">{paper.highlight}</strong>
                 </>
               ) : null}
-              {paper.status ? <> ({paper.status.toLowerCase()})</> : null}
             </>
-          ) : (
-            <em>{paper.status}</em>
-          )}
+          ) : null}
+          {paper.venue && paper.status ? <br /> : null}
+          {paper.status ? <em>{paper.status}</em> : null}
         </p>
         {paper.links.length ? (
           <p className="classic-paper-links">
