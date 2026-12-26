@@ -277,6 +277,15 @@ export const publications: Publication[] = [
   },
 ];
 
+// Research on the /classic page: "Selected" is shown by default and "All" on
+// request, each in its own top-to-bottom order (the homepage keeps the order
+// above). Each entry is the start of a paper's title. A paper missing from
+// `all` is added at its end, so a new paper never silently disappears there.
+export const classicPapers = {
+  selected: ['FineDex', 'RoboSTAR'],
+  all: ['World Representation Policy', 'FineDex', 'RoboSTAR', 'Ring Forcing', 'GenRec4D', 'StableWorld', 'ReconNet'],
+};
+
 /* --------------------------------------------------------------- experience */
 
 export type Entry = {

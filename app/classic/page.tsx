@@ -4,7 +4,20 @@ import { Lato } from 'next/font/google';
 import { versioned } from '../asset';
 import CopyEmail from '../components/CopyEmail';
 import { amount } from '../components/format';
-import { bio, education, experience, honors, miscellaneous, news, profile, publications, SELF } from '../content';
+import {
+  bio,
+  classicPapers,
+  education,
+  experience,
+  honors,
+  miscellaneous,
+  news,
+  profile,
+  publications,
+  SELF,
+  type Publication,
+} from '../content';
+import PaperLists from './PaperLists';
 import './classic.css';
 
 // The plain one-column homepage, in the manner of Jon Barron's template:
@@ -39,6 +52,84 @@ function Authors({ names }: { names: string[] }) {
         );
       })}
     </>
+  );
+}
+
+// Looks papers up by the start of their title; a name that matches nothing
+// fails the build rather than quietly dropping a paper.
+function pick(names: string[]) {
+  return names.map((name) => {
+    const paper = publications.find((entry) => entry.title.startsWith(name));
+    if (!paper) throw new Error(`classicPapers: no publication whose title starts with "${name}"`);
+    return paper;
+  });
+}
+
+const selectedPapers = pick(classicPapers.selected);
+const listed = pick(classicPapers.all);
+const allPapers = [...listed, ...publications.filter((paper) => !listed.includes(paper))];
+
+function PaperRow({ paper }: { paper: Publication }) {
+  const primary = paper.links.find((link) => link.label === 'Project page') ?? paper.links[0];
+  return (
+    <article className="classic-paper">
+      {paper.image && primary ? (
+        <a href={primary.href} target="_blank" rel="noopener noreferrer" className="classic-figure" tabIndex={-1} aria-hidden="true">
+          <img src={paper.image} alt="" loading="lazy" decoding="async" />
+        </a>
+      ) : paper.image ? (
+        <div className="classic-figure" aria-hidden="true">
+          <img src={paper.image} alt="" loading="lazy" decoding="async" />
+        </div>
+      ) : (
+        <div className="classic-figure classic-figure-pending" aria-hidden="true">
+          Figure coming soon
+        </div>
+      )}
+      <div>
+        <h3>
+          {primary ? (
+            <a href={primary.href} target="_blank" rel="noopener noreferrer">
+              {paper.title}
+            </a>
+          ) : (
+            paper.title
+          )}
+        </h3>
+        <p>
+          <Authors names={paper.authors} />
+        </p>
+        <p>
+          {paper.venue ? (
+            <>
+              <em title={paper.venueDetail}>{paper.venue}</em>
+              {paper.location ? <>, {paper.location}</> : null}
+              {paper.highlight ? (
+                <>
+                  , <strong className="classic-award">{paper.highlight}</strong>
+                </>
+              ) : null}
+              {paper.status ? <> ({paper.status.toLowerCase()})</> : null}
+            </>
+          ) : (
+            <em>{paper.status}</em>
+          )}
+        </p>
+        {paper.links.length ? (
+          <p className="classic-paper-links">
+            {paper.links.map((link, index) => (
+              <Fragment key={link.label}>
+                {index > 0 ? ' / ' : null}
+                <a href={link.href} target="_blank" rel="noopener noreferrer">
+                  {link.label.toLowerCase()}
+                </a>
+              </Fragment>
+            ))}
+          </p>
+        ) : null}
+        <p className="classic-summary">{paper.summary}</p>
+      </div>
+    </article>
   );
 }
 
@@ -84,75 +175,14 @@ export default function ClassicPage() {
         </section>
 
         <section aria-labelledby="classic-research">
-          <h2 id="classic-research">Research</h2>
-          <p className="classic-lead">
-            Selected publications. * denotes equal contribution.
-          </p>
-          <div className="classic-papers">
-            {publications.map((paper) => {
-              const primary = paper.links.find((link) => link.label === 'Project page') ?? paper.links[0];
-              return (
-                <article key={paper.title} className="classic-paper">
-                  {paper.image && primary ? (
-                    <a href={primary.href} target="_blank" rel="noopener noreferrer" className="classic-figure" tabIndex={-1} aria-hidden="true">
-                      <img src={paper.image} alt="" loading="lazy" decoding="async" />
-                    </a>
-                  ) : paper.image ? (
-                    <div className="classic-figure" aria-hidden="true">
-                      <img src={paper.image} alt="" loading="lazy" decoding="async" />
-                    </div>
-                  ) : (
-                    <div className="classic-figure classic-figure-pending" aria-hidden="true">
-                      Figure coming soon
-                    </div>
-                  )}
-                  <div>
-                    <h3>
-                      {primary ? (
-                        <a href={primary.href} target="_blank" rel="noopener noreferrer">
-                          {paper.title}
-                        </a>
-                      ) : (
-                        paper.title
-                      )}
-                    </h3>
-                    <p>
-                      <Authors names={paper.authors} />
-                    </p>
-                    <p>
-                      {paper.venue ? (
-                        <>
-                          <em title={paper.venueDetail}>{paper.venue}</em>
-                          {paper.location ? <>, {paper.location}</> : null}
-                          {paper.highlight ? (
-                            <>
-                              , <strong className="classic-award">{paper.highlight}</strong>
-                            </>
-                          ) : null}
-                          {paper.status ? <> ({paper.status.toLowerCase()})</> : null}
-                        </>
-                      ) : (
-                        <em>{paper.status}</em>
-                      )}
-                    </p>
-                    {paper.links.length ? (
-                      <p className="classic-paper-links">
-                        {paper.links.map((link, index) => (
-                          <Fragment key={link.label}>
-                            {index > 0 ? ' / ' : null}
-                            <a href={link.href} target="_blank" rel="noopener noreferrer">
-                              {link.label.toLowerCase()}
-                            </a>
-                          </Fragment>
-                        ))}
-                      </p>
-                    ) : null}
-                    <p className="classic-summary">{paper.summary}</p>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          <PaperLists
+            selected={selectedPapers.map((paper) => (
+              <PaperRow key={paper.title} paper={paper} />
+            ))}
+            all={allPapers.map((paper) => (
+              <PaperRow key={paper.title} paper={paper} />
+            ))}
+          />
         </section>
 
         <section aria-labelledby="classic-experience">

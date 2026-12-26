@@ -209,6 +209,44 @@ body:has(.classic) .intro-veil {
   margin-bottom: 0.4rem;
 }
 
+/* Research heading with the Selected / All switch on its right: the shown
+   list reads as plain bold text, the other as a link. */
+.classic-research-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 2.6rem 0 0.9rem;
+}
+
+.classic .classic-research-head h2 {
+  margin: 0;
+}
+
+.classic-filter .classic-bar {
+  margin: 0 0.35rem;
+}
+
+.classic .classic-filter-option {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-link);
+  font: inherit;
+  transition: color 120ms ease;
+}
+
+.classic .classic-filter-option:hover {
+  color: var(--c-hover);
+}
+
+.classic .classic-filter-option[aria-pressed='true'] {
+  color: var(--c-text);
+  font-weight: 700;
+  cursor: default;
+}
+
 /* Papers: figure left, text right. */
 .classic-paper {
   display: grid;
