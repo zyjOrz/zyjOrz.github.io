@@ -38,7 +38,7 @@ const mono = IBM_Plex_Mono({
 });
 
 const description =
-  'Yujia Zeng is an undergraduate at USTC and a visiting student at UC Berkeley, working on dexterous hands and generative models.';
+  'Yujia Zeng is an undergraduate at USTC and a visiting student at UC Berkeley, working on robotics and computer vision.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.yujiazeng.com'),

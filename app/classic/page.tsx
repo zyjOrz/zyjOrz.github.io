@@ -20,7 +20,7 @@ const lato = Lato({
 export const metadata: Metadata = {
   title: 'Yujia Zeng',
   description:
-    'Yujia Zeng is an undergraduate at USTC and a visiting scholar at UC Berkeley, working on dexterous hands and generative models.',
+    'Yujia Zeng is an undergraduate at USTC and a visiting scholar at UC Berkeley, working on robotics and computer vision.',
   alternates: { canonical: '/classic' },
 };
 
