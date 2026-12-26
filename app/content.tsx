@@ -47,7 +47,7 @@ export const bio: ReactNode = (
       <ExtLink href="https://hidreamai.com/home">HiDream.ai</ExtLink>.
     </p>
     <p>
-      My research focuses on dexterous hands and generative models. I am currently seeking PhD
+      My research focuses on robotics and computer vision. I am currently seeking PhD
       opportunities for Fall 2027.
     </p>
   </>

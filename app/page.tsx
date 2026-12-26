@@ -43,7 +43,7 @@ function Hero() {
             </h1>
           </div>
           <p className="kicker" data-enter="" style={enter(500)}>
-            Dexterous hands · Generative models
+            Robotics · Computer Vision
           </p>
         </div>
         <div className="hero-greeting" data-enter="write" style={enter(650)}>
