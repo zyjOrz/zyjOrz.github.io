@@ -70,7 +70,7 @@ function Hero() {
           </div>
           <figure className="quote-card" data-enter="card" style={enter(900)}>
             <span className="quote-label">Research Interest</span>
-            <p className="quote-en">Embodied AI and generative AI</p>
+            <p className="quote-en">Embodied AI and Generative AI</p>
           </figure>
         </div>
 
