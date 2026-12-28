@@ -6,6 +6,7 @@ import CopyEmail from '../components/CopyEmail';
 import { amount } from '../components/format';
 import {
   allPapers,
+  authorLinks,
   bio,
   education,
   experience,
@@ -37,16 +38,27 @@ export const metadata: Metadata = {
   alternates: { canonical: '/classic' },
 };
 
+// Co-authors with a known homepage are links, as in the template; the site
+// owner stays bold and unlinked.
 function Authors({ names }: { names: string[] }) {
   return (
     <>
       {names.map((entry, index) => {
         const equal = entry.endsWith('*');
         const name = equal ? entry.slice(0, -1) : entry;
+        const href = name === SELF ? undefined : authorLinks[name];
         return (
           <Fragment key={name}>
             {index > 0 ? ', ' : null}
-            {name === SELF ? <strong>{name}</strong> : name}
+            {name === SELF ? (
+              <strong>{name}</strong>
+            ) : href ? (
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                {name}
+              </a>
+            ) : (
+              name
+            )}
             {equal ? '*' : null}
           </Fragment>
         );

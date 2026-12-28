@@ -1,18 +1,26 @@
 import { Fragment } from 'react';
-import { SELF, type Publication } from '../content';
+import { authorLinks, SELF, type Publication } from '../content';
 import { pad2, stagger } from './format';
 
+// Co-authors with a known homepage are links; the site owner stays highlighted, unlinked.
 function Authors({ names }: { names: string[] }) {
   return (
     <p className="pub-authors">
       {names.map((entry, index) => {
         const equal = entry.endsWith('*');
         const name = equal ? entry.slice(0, -1) : entry;
+        const href = name === SELF ? undefined : authorLinks[name];
 
         return (
           <Fragment key={name}>
             {index > 0 ? ', ' : null}
-            <span className={name === SELF ? 'pub-self' : undefined}>{name}</span>
+            {href ? (
+              <a href={href} target="_blank" rel="noopener noreferrer" className="pub-author">
+                {name}
+              </a>
+            ) : (
+              <span className={name === SELF ? 'pub-self' : undefined}>{name}</span>
+            )}
             {equal ? <sup>*</sup> : null}
           </Fragment>
         );

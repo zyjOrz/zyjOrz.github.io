@@ -128,6 +128,46 @@ export type Publication = {
 
 export const SELF = 'Yujia Zeng';
 
+// Co-authors' personal homepages, taken from the papers' project pages (and,
+// for GenRec4D, from the project pages of the same group's earlier papers).
+// Every author name listed here becomes a link on the homepage and on /classic;
+// names without a personal homepage (only a Scholar, GitHub, OpenReview, DBLP
+// or LinkedIn profile, or nothing) stay plain text.
+export const authorLinks: Record<string, string> = {
+  // FineDex, RoboSTAR
+  'Yuxin Chen': 'https://thomaschen98.github.io/',
+  'Yuzhen Song': 'https://yuzhen-song.github.io/',
+  'Runhan Huang': 'https://hrh6666.github.io/',
+  'Chensheng Peng': 'https://pengchensheng.com/',
+  'Yiyang Shao': 'https://yiyangshao2003.github.io/',
+  'Alex Shao': 'https://alexshao.net/',
+  'Koushil Sreenath': 'https://hybrid-robotics.berkeley.edu/koushil/',
+  'Masayoshi Tomizuka': 'https://msc.berkeley.edu/people/tomizuka.html',
+  'Yilun Du': 'https://yilundu.github.io/',
+  // Ring Forcing
+  'Bowen Xue': 'https://bowenxue.me/',
+  'Brandon Y. Feng': 'https://brandonyfeng.github.io/',
+  'Chenguo Lin': 'https://chenguolin.github.io/',
+  'Yuchen Lin': 'https://wgsxm.github.io/',
+  'Lvmin Zhang': 'https://lllyasviel.github.io/lvmin_zhang/',
+  'Maneesh Agrawala': 'https://graphics.stanford.edu/~maneesh/',
+  'Panwang Pan': 'https://paulpanwang.github.io/',
+  // StableWorld
+  'Tianlin Pan': 'https://tianlinn.com/',
+  'Haofan Wang': 'https://haofanwang.github.io/',
+  'Binxin Yang': 'https://binxinyang.github.io/',
+  'Ziwei Liu': 'https://liuziwei7.github.io/',
+  'Chenyang Si': 'https://chenyangsi.top/',
+  // GenRec4D
+  'Chengwei Zhang': 'https://chengweialan.github.io/',
+  'Yixiao Wang': 'https://yixiaowang7.github.io/',
+  'Chenfeng Xu': 'https://www.chenfengx.com/',
+  'Yichen Xie': 'https://yichen928.github.io/',
+  'Wenzhao Zheng': 'https://wzzheng.net/',
+  'Kurt Keutzer': 'https://people.eecs.berkeley.edu/~keutzer/',
+  'Wei Zhan': 'https://zhanwei.site/',
+};
+
 export const publications: Publication[] = [
   {
     title: 'FineDex: Bridging Fine-Grained Human–Object Interaction Generation to Dexterous Humanoid Manipulation',

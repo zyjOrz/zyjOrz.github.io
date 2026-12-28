@@ -1433,6 +1433,21 @@ sup {
   text-underline-offset: 0.25em;
 }
 
+/* A co-author's homepage: quiet until hovered, so the owner's name still leads. */
+.pub-author {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.pub-author:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
 .pub-summary {
   margin-top: 0.55rem;
   font-size: 0.95rem;
