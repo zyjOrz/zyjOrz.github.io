@@ -167,6 +167,8 @@ export const authorLinks: Record<string, string> = {
   'Ziwei Liu': 'https://liuziwei7.github.io/',
   'Chenyang Si': 'https://chenyangsi.top/',
   // GenRec4D
+  'Chenpeng Su': 'https://github.com/scpoppin1207',
+  'Jiuming Liu': 'https://liujiuming123.github.io/',
   'Chengwei Zhang': 'https://chengweialan.github.io/',
   'Yixiao Wang': 'https://yixiaowang7.github.io/',
   'Chenfeng Xu': 'https://www.chenfengx.com/',
