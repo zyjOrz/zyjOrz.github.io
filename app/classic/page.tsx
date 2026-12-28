@@ -234,7 +234,7 @@ export default function ClassicPage() {
         </section>
 
         <section aria-labelledby="classic-misc">
-          <h2 id="classic-misc">Service and Miscellaneous</h2>
+          <h2 id="classic-misc">Activities</h2>
           <ul className="classic-list">
             {miscellaneous.map((group) => (
               <li key={group.label}>
