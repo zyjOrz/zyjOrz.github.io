@@ -357,6 +357,8 @@ export type Entry = {
   place?: string;
   role: string;
   note?: ReactNode;
+  /** Square institution logo, shown beside the entry on /classic only. */
+  logo?: string;
 };
 
 export const experience: Entry[] = [
@@ -364,6 +366,7 @@ export const experience: Entry[] = [
     period: 'Mar 2026 – Mar 2027',
     org: 'UC Berkeley',
     orgUrl: 'https://msc.berkeley.edu/',
+    logo: '/images/logos/berkeley.webp',
     place: 'Berkeley, CA',
     role: 'Visiting Scholar, Mechanical Systems Control Lab',
     note: (
@@ -377,6 +380,7 @@ export const experience: Entry[] = [
     period: 'Sep 2026 – Present',
     org: 'Harvard University',
     orgUrl: 'https://www.harvard.edu/',
+    logo: '/images/logos/harvard.webp',
     place: 'Cambridge, MA (remote)',
     role: 'Research Intern, Embodied Minds Lab',
     note: (
@@ -389,6 +393,7 @@ export const experience: Entry[] = [
     period: 'Oct 2026 – Present',
     org: 'UC Berkeley',
     orgUrl: 'https://hybrid-robotics.berkeley.edu/',
+    logo: '/images/logos/berkeley.webp',
     place: 'Berkeley, CA',
     role: 'Research Collaboration',
     note: (
@@ -402,6 +407,7 @@ export const experience: Entry[] = [
     period: 'Aug 2024 – Present',
     org: 'University of Science and Technology of China',
     orgUrl: 'https://hexiangnan.github.io/',
+    logo: '/images/logos/ustc.webp',
     place: 'Hefei, China',
     role: 'Research Intern, Lab for Data Science',
     note: (
@@ -414,6 +420,7 @@ export const experience: Entry[] = [
     period: 'Aug 2025 – Feb 2026',
     org: 'Nanyang Technological University',
     orgUrl: 'https://www.ntu.edu.sg/',
+    logo: '/images/logos/ntu.webp',
     place: 'Singapore (remote)',
     role: 'Remote Research',
     note: (
@@ -427,12 +434,14 @@ export const experience: Entry[] = [
     period: 'Sep 2025 – Jan 2026',
     org: 'HiDream.ai',
     orgUrl: 'https://hidreamai.com/home',
+    logo: '/images/logos/hidream.webp',
     role: 'Algorithm Intern',
   },
   {
     period: 'Mar 2025 – Jul 2025',
     org: 'Baidu',
     orgUrl: 'https://www.baidu.com/',
+    logo: '/images/logos/baidu.webp',
     role: 'Algorithm Intern',
   },
 ];

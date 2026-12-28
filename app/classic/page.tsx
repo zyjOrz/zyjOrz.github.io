@@ -186,13 +186,19 @@ export default function ClassicPage() {
 
         <section aria-labelledby="classic-experience">
           <h2 id="classic-experience">Experience</h2>
-          <ul className="classic-list">
+          {/* Each entry with its institution's logo in a column on the left. */}
+          <ul className="classic-orgs">
             {experience.map((entry) => (
               <li key={`${entry.org}-${entry.period}`}>
-                <strong>{entry.org}</strong>, {entry.role}
-                {entry.place ? <>, {entry.place}</> : null}
-                <span className="classic-when"> · {entry.period}</span>
-                {entry.note ? <span className="classic-sub">{entry.note}</span> : null}
+                <span className="classic-org-logo" aria-hidden="true">
+                  {entry.logo ? <img src={entry.logo} alt="" width={128} height={128} loading="lazy" decoding="async" /> : null}
+                </span>
+                <div>
+                  <strong>{entry.org}</strong>, {entry.role}
+                  {entry.place ? <>, {entry.place}</> : null}
+                  <span className="classic-when"> · {entry.period}</span>
+                  {entry.note ? <span className="classic-sub">{entry.note}</span> : null}
+                </div>
               </li>
             ))}
           </ul>

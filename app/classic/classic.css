@@ -315,6 +315,37 @@ body:has(.classic) .intro-veil {
   margin-top: 0.35rem;
 }
 
+/* Experience: the institution's logo stands in for the bullet. */
+.classic-orgs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.classic-orgs li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: center;
+}
+
+.classic-orgs li + li {
+  margin-top: 0.85rem;
+}
+
+.classic-org-logo {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+.classic-org-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .classic-when,
 .classic-note {
   color: var(--c-soft);
