@@ -60,6 +60,14 @@ export type NewsItem = { date: string; body: ReactNode; plain?: ReactNode };
 
 export const news: NewsItem[] = [
   {
+    date: 'Nov 2026',
+    body: (
+      <>
+        Released <ExtLink href="https://finedex.github.io/">FineDex</ExtLink>.
+      </>
+    ),
+  },
+  {
     date: 'Oct 2026',
     body: (
       <>
