@@ -128,13 +128,16 @@ export type Publication = {
 
 export const SELF = 'Yujia Zeng';
 
-// Co-authors' personal homepages, taken from the papers' project pages (and,
-// for GenRec4D, from the project pages of the same group's earlier papers).
-// Every author name listed here becomes a link on the homepage and on /classic;
-// names without a personal homepage (only a Scholar, GitHub, OpenReview, DBLP
-// or LinkedIn profile, or nothing) stay plain text.
+// Co-authors' pages: whatever the papers' project pages link each name to (a
+// homepage, or else a GitHub, Scholar, OpenReview, DBLP or LinkedIn profile;
+// for GenRec4D, the project pages of the same group's earlier papers). Every
+// author name listed here becomes a link on the homepage and on /classic;
+// names not listed stay plain text.
 export const authorLinks: Record<string, string> = {
+  // World Representation Policy
+  'Nan Sun': 'https://nansun5410.github.io/',
   // FineDex, RoboSTAR
+  'Nathan Jew': 'https://www.linkedin.com/in/nathan-jew-a31314273/',
   'Yuxin Chen': 'https://thomaschen98.github.io/',
   'Yuzhen Song': 'https://yuzhen-song.github.io/',
   'Runhan Huang': 'https://hrh6666.github.io/',
@@ -151,8 +154,13 @@ export const authorLinks: Record<string, string> = {
   'Yuchen Lin': 'https://wgsxm.github.io/',
   'Lvmin Zhang': 'https://lllyasviel.github.io/lvmin_zhang/',
   'Maneesh Agrawala': 'https://graphics.stanford.edu/~maneesh/',
+  'Honglei Yan': 'https://dblp.org/pid/282/9638.html',
   'Panwang Pan': 'https://paulpanwang.github.io/',
   // StableWorld
+  'Ying Yang': 'https://github.com/xbyym',
+  'Zhengyao Lv': 'https://scholar.google.com/citations?user=FkkaUgwAAAAJ&hl=en',
+  'Hubery Yin': 'https://openreview.net/profile?id=~Hubery_Yin1',
+  'Chen Li': 'https://scholar.google.com/citations?user=WDJL3gYAAAAJ&hl=zh-CN',
   'Tianlin Pan': 'https://tianlinn.com/',
   'Haofan Wang': 'https://haofanwang.github.io/',
   'Binxin Yang': 'https://binxinyang.github.io/',
