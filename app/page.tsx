@@ -7,6 +7,7 @@ import { Column, Dial, Dove, Ladder, Postmark, Stamp } from './components/ciel/O
 import TagRail from './components/ciel/TagRail';
 import CopyEmail from './components/CopyEmail';
 import EntryList from './components/EntryList';
+import Games from './components/Games';
 import { amount, dotted, pad2, stagger } from './components/format';
 import Miscellaneous from './components/Miscellaneous';
 import Publications from './components/Publications';
@@ -200,6 +201,8 @@ export default function Home() {
               })}
             </ol>
           </Section>
+
+          <Games />
 
           <Miscellaneous
             groups={miscellaneous.map((group) => ({

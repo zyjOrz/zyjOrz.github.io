@@ -123,7 +123,7 @@ export function Dove({ className }: { className?: string }) {
 // (.dial-spin) is turned by DialMotion.
 export function Dial({ className }: { className?: string }) {
   const ticks = Array.from({ length: 120 }, (_, i) => i * 3);
-  const label = '01 NEWS · 02 PUBLICATIONS · 03 EXPERIENCE · 04 EDUCATION · 05 HONORS · 06 MISCS · ';
+  const label = '01 NEWS · 02 PUBLICATIONS · 03 EXPERIENCE · 04 EDUCATION · 05 HONORS · 06 GAMES · 07 MISCS · ';
 
   return (
     <svg className={className} viewBox="-230 -230 460 460" aria-hidden="true" focusable="false">

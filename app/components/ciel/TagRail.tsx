@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Compass, Feather, Flower2, GraduationCap, Music, Newspaper, Star } from 'lucide-react';
+import { Compass, Feather, Flower2, Gamepad2, GraduationCap, Music, Newspaper, Star } from 'lucide-react';
 
 const tags = [
   { id: 'home', label: 'About', Icon: Flower2 },
@@ -10,6 +10,7 @@ const tags = [
   { id: 'experiences', label: 'Experience', Icon: Compass },
   { id: 'education', label: 'Education', Icon: GraduationCap },
   { id: 'honors', label: 'Honors', Icon: Star },
+  { id: 'games', label: 'Games', Icon: Gamepad2 },
   { id: 'miscellaneous', label: 'Miscs', Icon: Music },
 ];
 

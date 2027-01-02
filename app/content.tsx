@@ -496,6 +496,42 @@ export const honors: { title: string; detail?: string }[] = [
   },
 ];
 
+/* -------------------------------------------------------------------- games */
+
+// Shown on the homepage only, not on /classic. Banners are 1280 x 460 WebP
+// files with clear rounded corners, in public/images/games/.
+export type Game = { title: string; genre: string; href: string; banner: string; summary: string };
+
+export const gamesIntro =
+  'Small browser games I developed. They open right away on a phone or a computer, in Chinese and English.';
+
+export const games: Game[] = [
+  {
+    title: 'Moonlit Silks',
+    genre: 'Dress-up',
+    href: 'https://yuexiayifang.github.io/',
+    banner: '/images/games/moonlit-silks.webp',
+    summary:
+      'An anime-style dress-up game: combine outfits, hairstyles, makeup and accessories, and style looks for story stages and a daily challenge.',
+  },
+  {
+    title: 'Haystack Island',
+    genre: '3D harvesting',
+    href: 'https://haystackisland.github.io/',
+    banner: '/images/games/haystack-island.webp',
+    summary:
+      'Cut the wheat, stack it sky-high on your back, sell it, and open up new islands with better tools and a crew of helpers.',
+  },
+  {
+    title: 'Volley Bridge',
+    genre: '3D army shooter',
+    href: 'https://bridgefight.github.io/',
+    banner: '/images/games/volley-bridge.webp',
+    summary:
+      'Lead a small army of archers across a castle bridge: break barrels for more soldiers and stronger arrows, and hold off waves of enemies and giant bosses.',
+  },
+];
+
 /* ------------------------------------------------------------ miscellaneous */
 
 export const miscellaneous: { label: string; items: ReactNode[] }[] = [

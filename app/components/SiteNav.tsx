@@ -2,6 +2,7 @@ const items = [
   { label: 'News', href: '/#news' },
   { label: 'Publications', href: '/#publications' },
   { label: 'Experience', href: '/#experiences' },
+  { label: 'Games', href: '/#games' },
 ];
 
 // Shown where the tag rail does not fit (narrow screens).

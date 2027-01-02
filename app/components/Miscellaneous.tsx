@@ -158,7 +158,7 @@ export default function Miscellaneous({ groups }: { groups: Group[] }) {
   return (
     <Section
       id="miscellaneous"
-      index="07"
+      index="08"
       tag="Miscs"
       script="Beyond the lab"
       title={

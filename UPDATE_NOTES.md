@@ -21,6 +21,7 @@
 
 - 所有文字内容都在 `app/content.tsx`：简介、News、论文、经历、教育、荣誉和 Miscs。新增一条 News 或一篇论文只需改这个文件。
 - 首屏引言卡的文字在 `app/page.tsx`（`quote-card`），状态标签的三条文字在 `app/components/ciel/Motion.tsx`（`statuses`）。
+- Games 小节（编号 07，只在首页，不在 `/classic`）：三个小游戏的横幅、简介和链接在 `app/content.tsx` 的 `games`，说明文字是 `gamesIntro`，版式在 `app/components/Games.tsx`；横幅放在 `public/images/games/`（1280×460 WebP，圆角外透明）。
 - 各小节的标签、标题和花体副标题在 `app/page.tsx` 的 `<Section>` 上。
 - 论文作者里给名字末尾加 `*` 表示共同一作；`Yujia Zeng` 会自动加下划线强调。
 - 论文可以暂时没有配图和链接（如 GenRec4D）：`image` 不写时显示 “Figure coming soon” 占位框，`links` 留空时标题不加链接、也不显示链接行。之后补上配图（放进 `public/images/pubs/`）和链接即可。

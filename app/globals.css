@@ -1461,6 +1461,44 @@ sup {
   margin-top: 0.8rem;
 }
 
+/* --------------------------------------------------------------- games */
+/* Rows like the papers', with a wider picture: a game's banner, which brings
+   its own rounded corners and border. */
+
+.games-intro {
+  margin: 0 0 1.1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--hair);
+}
+
+@media (min-width: 640px) {
+  .pub.game {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    align-items: center;
+  }
+}
+
+.game-banner {
+  display: block;
+  aspect-ratio: 1280 / 460;
+  border-radius: 2.1% / 5.8%;
+  box-shadow: 0 10px 24px rgba(24, 34, 74, 0.14);
+  transition: translate 500ms var(--ease-soft), box-shadow 500ms var(--ease-soft);
+}
+
+@media (hover: hover) {
+  .pub:hover .game-banner {
+    translate: 0 -0.25rem;
+    box-shadow: 0 18px 34px rgba(24, 34, 74, 0.22);
+  }
+}
+
+.game-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 /* ---------------------------------------------------------- copy email */
 
 .copy-email {
@@ -2137,7 +2175,8 @@ sup {
   .row::before,
   .row-index,
   .swap,
-  .pub-figure {
+  .pub-figure,
+  .game-banner {
     transition: none;
   }
 }
